@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-color: rgba(255, 255, 255, 0.85);
+            --wave-color: #ff758c;
+            --physics-purple: #a18cd1;
+            --physics-blue: #84fab0;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 450px;
+            background: transparent;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Thẻ Card phong cách Soft-Physics */
+        .teacher-card {
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            background: var(--glass-color);
+            border-radius: 40px 10px 40px 10px; /* Cắt góc nghệ thuật */
+            display: flex;
+            flex-direction: row;
+            box-shadow: 0 15px 35px rgba(161, 140, 209, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        @media (max-width: 600px) {
+            .teacher-card { flex-direction: column; }
+        }
+
+        /* Phần khung ảnh */
+        .image-box {
+            flex: 1;
+            position: relative;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-box img {
+            width: 250px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 30px 5px 30px 5px;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+            transition: 0.5s;
+        }
+
+        /* Hiệu ứng Sóng bao quanh card */
+        .wave-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .wave {
+            position: absolute;
+            border: 2px solid var(--physics-purple);
+            opacity: 0.3;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: waveFlow 10s infinite linear;
+        }
+
+        @keyframes waveFlow {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Nội dung bên phải */
+        .info-box {
+            flex: 1.5;
+            padding: 40px;
+            position: relative;
+        }
+
+        .teacher-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #5b4a8c;
+            margin: 0 0 15px 0;
+            background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quote {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+            font-weight: 400;
+            position: relative;
+        }
+
+        /* Các biểu tượng Physics dễ thương */
+        .floating-obj {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px white);
+            animation: bounce 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        /* Hiệu ứng Tán sắc ánh sáng khi hover */
+        .teacher-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 45px rgba(251, 194, 235, 0.5);
+            border-color: var(--physics-blue);
+        }
+
+        .teacher-card:hover img {
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="teacher-card" id="miencard">
+    <div class="floating-obj" style="top: -10px; left: 20%;">✨</div>
+    <div class="floating-obj" style="bottom: 10px; right: 30%; animation-delay: 1s;">🌈</div>
+    <div class="floating-obj" style="top: 40%; right: -20px; animation-delay: 2s;">💎</div>
+    <div class="floating-obj" style="bottom: 50%; left: -10px; animation-delay: 1.5s;">🪐</div>
+
+    <div class="image-box">
+        <img src="https://scontent.fsgn6-1.fna.fbcdn.net/v/t1.15752-9/611880836_26185424857729651_6889336360894481286_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_ohc=8HUEZuYIyecQ7kNvwG_MURN&_nc_oc=AdmXK_JOjXKSKjBn_C0S2Tl7ihN63BUSsrFF6x7ojmjtlPa9A8GBfVqIdNTlpmNB-8w&_nc_zt=23&_nc_ht=scontent.fsgn6-1.fna&oh=03_Q7cD4QHHk9elRquwNqOnqrUPaIZM7JUvH-BNMfzCmQ4ja6gg5Q&oe=698F3A62" alt="Cô Võ Thị Hồng Miễn" id="imgMien">
+    </div>
+
+    <div class="info-box">
+        <h1 class="teacher-name">Cô Võ Thị Hồng Miễn</h1>
+        <p class="quote">
+            "Cô là người đồng hành cùng lớp trong năm lớp 11, một năm học được đánh giá là khó nhằn nhất của cấp 3. 
+            Cảm ơn cô đã dìu dắt cả lớp chinh phục kiến thức của môn vật lí 11."
+        </p>
+    </div>
+
+    <div class="wave-container">
+        <div class="wave" style="width: 300px; height: 300px; top: -50px; right: -50px;"></div>
+        <div class="wave" style="width: 250px; height: 250px; bottom: -30px; left: -30px; animation-delay: -5s; border-color: var(--physics-blue);"></div>
+    </div>
+</div>
+
+<script>
+    const card = document.getElementById('miencard');
+    
+    // Hiệu ứng "Lăng kính" di chuyển theo chuột
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        
+        card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,1) 0%, rgba(243,231,255,1) 50%, rgba(224,255,240,1) 100%)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.background = 'rgba(255, 255, 255, 0.85)';
+    });
+
+    // Tạo các "Photon" lấp lánh khi di chuột qua ảnh
+    const img = document.getElementById('imgMien');
+    img.addEventListener('mousemove', (e) => {
+        if(Math.random() > 0.9) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✦';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.color = '#fff';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '100';
+            document.body.appendChild(sparkle);
+            
+            sparkle.animate([
+                { transform: 'translateY(0) scale(1)', opacity: 1 },
+                { transform: 'translateY(-50px) scale(0)', opacity: 0 }
+            ], { duration: 1000 }).onfinish = () => sparkle.remove();
+        }
+    });
+</script>
+
+</body>
+</html>
